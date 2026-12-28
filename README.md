@@ -41,7 +41,21 @@ Official guide: [CloudStream Getting Started](https://recloudstream.github.io/cs
 
 Adding the repository makes its extensions available; each extension must be installed separately.
 
-## 4. Update extensions
+## 4. Free and Premium access
+
+- **YouTube — Free:** install and use it without a DramaVerse activation code.
+- **Movie Box — Premium:** a valid DramaVerse Movie Box activation code is required before browsing, searching or playback.
+
+To activate Movie Box:
+
+1. Install **Movie Box** from the DramaVerse repository.
+2. Open its plugin details in CloudStream.
+3. Select the plugin **Settings** control.
+4. Paste the activation code assigned to your DramaVerse account and press **Activate**.
+
+The license is checked against the DramaVerse backend and follows the device limit and expiry of the assigned plan. If activation fails, check that the code is assigned to your account and that the plan is still valid.
+
+## 5. Update extensions
 
 Open **Settings → Extensions → DramaVerse** and refresh the repository to check for updated versions. Install the update offered for the extension.
 
