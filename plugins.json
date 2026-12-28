@@ -1,10 +1,10 @@
 [
   {
     "iconUrl": "https://pacdn.aoneroom.com/image/2025/10/21/c89e59a2c4f89f962d1fc2ab7b8e1f6e.png",
-    "fileHash": "sha256-f2cb83242bd25d64090d02c95effd408daa1038a6fff227b55f306fc601ff3a3",
+    "fileHash": "sha256-c953afcb670c9dd0a469b2d2836eff247a77164344f1198dc10738df474224de",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/msujoy149/Drama-Verse",
-    "fileSize": 222801,
+    "fileSize": 233532,
     "status": 1,
     "language": "🇮🇳 Hindi, English",
     "authors": [
@@ -15,7 +15,7 @@
       "Movie",
       "TvSeries"
     ],
-    "version": 82,
+    "version": 83,
     "internalName": "moviebox",
     "description": "Premium provider. Requires a valid DramaVerse activation.",
     "url": "https://raw.githubusercontent.com/msujoy149/Drama-Verse/builds/moviebox.cs3",
