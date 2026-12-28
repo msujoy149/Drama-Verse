@@ -1,6 +1,10 @@
 name: Refresh DramaVerse Access Manifest
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-access-manifest.yml"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
