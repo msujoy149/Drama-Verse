@@ -1,8 +1,0 @@
-{
-  "name": "DramaVerse",
-  "description": "DramaVerse CloudStream extensions — MovieBox and YouTube",
-  "manifestVersion": 1,
-  "pluginLists": [
-    "https://raw.githubusercontent.com/msujoy149/Drama-Verse/builds/plugins.json"
-  ]
-}

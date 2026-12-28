@@ -1,10 +1,10 @@
 [
   {
     "iconUrl": "https://pacdn.aoneroom.com/image/2025/10/21/c89e59a2c4f89f962d1fc2ab7b8e1f6e.png",
-    "fileHash": "sha256-4928c2068d20b796ed479f1c3dcc75890f301ee2a84ba76f5162978744c59ccb",
+    "fileHash": "sha256-7a1bdc68ae3a63893f9e6c84b4a51049e8cdfc3c80ae515b14fa3f942da430e3",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/msujoy149/Drama-Verse",
-    "fileSize": 206966,
+    "fileSize": 219780,
     "status": 1,
     "language": "🇮🇳 Hindi, English",
     "authors": [
@@ -15,16 +15,16 @@
       "Movie",
       "TvSeries"
     ],
-    "version": 79,
+    "version": 80,
     "internalName": "moviebox",
-    "description": "Multi Language Movies and Series Provider",
+    "description": "Premium provider. Requires a valid DramaVerse activation.",
     "url": "https://raw.githubusercontent.com/msujoy149/Drama-Verse/builds/moviebox.cs3",
     "name": "moviebox"
   },
   {
     "iconUrl": "https://www.youtube.com/s/desktop/cb518cf3/img/favicon_144x144.png",
     "jarFileSize": 875451,
-    "fileHash": "sha256-6b36fae3f954cb5b1f924be9c0bc360d454de6c503031d36cc8455829a35b7dd",
+    "fileHash": "sha256-b079a8d1f909b7ba6bc20c61b855f5ffeedec979292b094e9700a7ec2e2a6bc4",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/msujoy149/Drama-Verse",
     "fileSize": 153020,
@@ -38,10 +38,10 @@
       "Live",
       "TvSeries"
     ],
-    "version": 6,
+    "version": 7,
     "internalName": "youtube",
     "jarUrl": "https://raw.githubusercontent.com/msujoy149/Drama-Verse/builds/youtube.jar",
-    "description": "YouTube provider",
+    "description": "Free provider. No DramaVerse activation required.",
     "url": "https://raw.githubusercontent.com/msujoy149/Drama-Verse/builds/youtube.cs3",
     "name": "youtube",
     "jarHash": "sha256-c3a5b1fbf3f2afb1884c22a242d474bd6a437ede9a0fa05a865e9550aa8abd53"
