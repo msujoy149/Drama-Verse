@@ -1,7 +1,7 @@
 [
   {
     "iconUrl": "https://pacdn.aoneroom.com/image/2025/10/21/c89e59a2c4f89f962d1fc2ab7b8e1f6e.png",
-    "fileHash": "sha256-e60e17447413f083606183c4578eecf0dcdde30e448b12d0689939ee3828992f",
+    "fileHash": "sha256-85560d62922647a9c0639e52f9b9a757ccf1f5eb9a97b8b38e64d11f5872f58c",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/msujoy149/Drama-Verse",
     "fileSize": 219907,
@@ -15,7 +15,7 @@
       "Movie",
       "TvSeries"
     ],
-    "version": 80,
+    "version": 81,
     "internalName": "moviebox",
     "description": "Premium provider. Requires a valid DramaVerse activation.",
     "url": "https://raw.githubusercontent.com/msujoy149/Drama-Verse/builds/moviebox.cs3",
