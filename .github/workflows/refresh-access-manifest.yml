@@ -1,0 +1,100 @@
+name: Refresh DramaVerse Access Manifest
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dramaverse-access-manifest
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out public repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Fetch signed access manifest
+        env:
+          MANIFEST_ENDPOINT: https://dramaverse-backhand.fieldflick4.workers.dev/api/public/provider-access-manifest
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            --retry 3 --retry-delay 2 --max-time 30 \
+            "$MANIFEST_ENDPOINT" -o /tmp/provider-access-response.json
+
+      - name: Validate and publish manifest
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import json
+          import time
+          from pathlib import Path
+
+          raw = json.loads(Path("/tmp/provider-access-response.json").read_text(encoding="utf-8"))
+          if raw.get("ok") is not True or raw.get("schema") != 1 or raw.get("algorithm") != "RS256":
+              raise SystemExit("Backend returned an invalid provider access manifest envelope.")
+
+          token = raw.get("token")
+          if not isinstance(token, str) or token.count(".") != 2 or len(token) > 12000:
+              raise SystemExit("Manifest token is missing or malformed.")
+
+          def decode_segment(value):
+              value += "=" * (-len(value) % 4)
+              return json.loads(base64.urlsafe_b64decode(value.encode("ascii")))
+
+          header, payload, signature = token.split(".")
+          parsed_header = decode_segment(header)
+          parsed_payload = decode_segment(payload)
+          if parsed_header.get("alg") != "RS256" or parsed_header.get("typ") != "JWT":
+              raise SystemExit("Manifest signing algorithm is not RS256.")
+          if parsed_payload.get("iss") != "dramaverse-backhand":
+              raise SystemExit("Unexpected manifest issuer.")
+          if parsed_payload.get("aud") != "dramaverse-access-manifest":
+              raise SystemExit("Unexpected manifest audience.")
+          if parsed_payload.get("repository") != "msujoy149/Drama-Verse":
+              raise SystemExit("Unexpected manifest repository.")
+          if parsed_payload.get("group_id") != "dramaverse-main":
+              raise SystemExit("Unexpected access group.")
+          if int(parsed_payload.get("exp", 0)) <= int(time.time()) + 300:
+              raise SystemExit("Manifest has expired or is too close to expiry.")
+          plugins = parsed_payload.get("plugins")
+          if not isinstance(plugins, dict) or not plugins:
+              raise SystemExit("Manifest plugin rules are empty.")
+          for internal_name, mode in plugins.items():
+              if not isinstance(internal_name, str) or not internal_name or mode not in {"always_free", "protected"}:
+                  raise SystemExit("Manifest contains an invalid plugin access rule.")
+
+          output = {
+              "schema": 1,
+              "algorithm": "RS256",
+              "token": token,
+          }
+          Path("access-manifest.json").write_text(
+              json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Validated signed access manifest v{parsed_payload.get('version')} with {len(plugins)} plugin rule(s).")
+          PY
+
+      - name: Commit manifest only when it changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add access-manifest.json
+          if git diff --cached --quiet; then
+            echo "Access manifest is already current."
+          else
+            git commit -m "chore: refresh signed provider access manifest"
+            git push origin HEAD:refs/heads/main
+          fi
