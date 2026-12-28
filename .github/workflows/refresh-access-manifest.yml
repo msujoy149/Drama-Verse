@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/refresh-access-manifest.yml"
+      - "access-signing-public.pem"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -41,6 +42,7 @@ jobs:
           python3 - <<'PY'
           import base64
           import json
+          import subprocess
           import time
           from pathlib import Path
 
@@ -69,6 +71,24 @@ jobs:
               raise SystemExit("Unexpected manifest repository.")
           if parsed_payload.get("group_id") != "dramaverse-main":
               raise SystemExit("Unexpected access group.")
+          signing_input = (header + "." + payload).encode("ascii")
+          signature += "=" * (-len(signature) % 4)
+          signature_bytes = base64.urlsafe_b64decode(signature.encode("ascii"))
+          Path("/tmp/manifest-signing-input").write_bytes(signing_input)
+          Path("/tmp/manifest-signature.bin").write_bytes(signature_bytes)
+          verification = subprocess.run(
+              [
+                  "openssl", "dgst", "-sha256", "-verify", "access-signing-public.pem",
+                  "-signature", "/tmp/manifest-signature.bin",
+                  "/tmp/manifest-signing-input",
+              ],
+              check=False,
+              capture_output=True,
+              text=True,
+          )
+          if verification.returncode != 0:
+              raise SystemExit("Manifest RSA signature verification failed: " + verification.stderr.strip())
+
           if int(parsed_payload.get("exp", 0)) <= int(time.time()) + 300:
               raise SystemExit("Manifest has expired or is too close to expiry.")
           plugins = parsed_payload.get("plugins")
